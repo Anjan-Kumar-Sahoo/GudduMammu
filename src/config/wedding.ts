@@ -155,9 +155,9 @@ export const WEDDING_CONFIG: WeddingConfig = {
         confirmed: true,
         name: 'Sarojini Kalyan Mandap',
         address: 'Kanisi Hat, Brahmapur, Odisha, India',
-        mapSearchUrl:
-          'https://www.google.com/maps/search/?api=1&query=Sarojini+Kalyan+Mandap+Kanisi+Hat+Brahmapur+Odisha',
-        verificationStatus: 'unverified-fallback',
+        verifiedCustomerMapUrl: 'https://maps.app.goo.gl/2GhDsRZi527z3JTf9',
+        mapSearchUrl: 'https://maps.app.goo.gl/2GhDsRZi527z3JTf9',
+        verificationStatus: 'verified',
       },
     },
     {

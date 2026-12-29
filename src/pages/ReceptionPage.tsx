@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronDown, Home, MapPin, RotateCcw, Share2 } from 'lucide-react';
+import { ChevronDown, Home, MapPin, RotateCcw } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/wedding';
 import { useWedding } from '../store/WeddingContext';
 import {
@@ -11,7 +11,6 @@ import {
 } from '../components/decorative/OdiaOrnaments';
 import { CeremonyActions } from '../components/interactions/CeremonyActions';
 import { ChapterFooterNav } from '../components/navigation/ChapterFooterNav';
-import { buildWhatsAppShareUrl } from '../utilities/sharing';
 import { triggerSubtleHaptic } from '../utilities/haptics';
 
 export const ReceptionPage: React.FC = () => {
@@ -147,16 +146,6 @@ export const ReceptionPage: React.FC = () => {
           </div>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={buildWhatsAppShareUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#581C2C] px-5 py-2.5 text-sm font-medium text-[#FFF6E7] shadow-md transition hover:bg-[#A82D2D]"
-            >
-              <Share2 size={15} />
-              Share Our Invitation
-            </a>
-
             <button
               type="button"
               onClick={handleReturnWelcome}

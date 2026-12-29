@@ -264,7 +264,7 @@ export const CoupleIllustration: React.FC<{
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
-        aria-label="Original artistic illustration of an Odia bride and groom in traditional wedding attire"
+        aria-label="Khanti Odia Bahaghara"
       >
         {/* Heritage Arch Backdrop */}
         <path
@@ -348,7 +348,7 @@ export const CoupleIllustration: React.FC<{
           isDark ? 'text-[#E6CEB3]' : 'text-[#6A4C43]'
         }`}
       >
-        Original artistic illustration celebrating Odia wedding traditions
+        Khanti Odia Bahaghara
       </figcaption>
     </figure>
   );
