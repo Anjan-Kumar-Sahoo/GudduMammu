@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF6E7" />
+      <stop offset="60%" stop-color="#F6E5CA" />
+      <stop offset="100%" stop-color="#EAD0AC" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#96683D" />
+      <stop offset="50%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#96683D" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgGrad)" />
+  <rect x="32" y="32" width="1136" height="566" rx="24" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+  <rect x="46" y="46" width="1108" height="538" rx="18" fill="none" stroke="#C5A059" stroke-width="1" stroke-opacity="0.6" />
+
+  <!-- Heritage Arch -->
+  <path d="M 380 584 L 380 240 Q 380 110 600 88 Q 820 110 820 240 L 820 584" fill="none" stroke="#C5A059" stroke-width="2" stroke-opacity="0.45" />
+
+  <!-- Monogram -->
+  <circle cx="600" cy="175" r="52" fill="#581C2C" stroke="#C5A059" stroke-width="2.5" />
+  <text x="600" y="187" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="600" fill="#FFF6E7">S &amp; S</text>
+
+  <!-- Title -->
+  <text x="600" y="278" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="5" fill="#174C43">SHUBHA PARINAYA</text>
+  <text x="600" y="365" text-anchor="middle" font-family="Georgia, serif" font-size="74" font-weight="600" fill="#581C2C">Samit &amp; Suprabha</text>
+  <text x="600" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#3E2924">Sunday, 31 January 2027 · Odisha, India</text>
+  <text x="600" y="490" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-style="italic" fill="#96683D">Together with our families, we invite you to celebrate our auspicious wedding</text>
+</svg>

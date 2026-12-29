@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Lora', Georgia, serif;
+  background-color: #fff6e7;
+  color: #3e2924;
+  overflow-x: hidden;
+}
+
+/* Ensure Odia script renders cleanly without clipping */
+.font-odia {
+  font-family: 'Noto Serif Oriya', 'Noto Sans Oriya', serif;
+  line-height: 1.55;
+}
+
+.font-odia-sans {
+  font-family: 'Noto Sans Oriya', sans-serif;
+  line-height: 1.5;
+}
+
+/* Heritage ornamental border frame */
+.heritage-card {
+  position: relative;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Subtle gold gradient text for high-contrast display headings */
+.gold-shimmer-text {
+  background: linear-gradient(
+    135deg,
+    #96683d 0%,
+    #c5a059 35%,
+    #e2b850 50%,
+    #c5a059 65%,
+    #96683d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #c5a059;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
