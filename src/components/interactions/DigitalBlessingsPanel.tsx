@@ -74,7 +74,7 @@ export const DigitalBlessingsPanel: React.FC<{ dark?: boolean }> = ({
           />
           <p className="font-display text-lg italic">“{selectedBlessing}”</p>
           <p className="mt-1 text-[11px] uppercase tracking-widest text-[#E2B850]">
-            A celebratory blessing for Samit &amp; Suprabha
+            A celebratory blessing for Sambit &amp; Suprabha
           </p>
         </div>
       )}

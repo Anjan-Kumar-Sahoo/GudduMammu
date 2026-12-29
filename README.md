@@ -1,6 +1,6 @@
-# GudduMammu — Samit & Suprabha | Royal Odia Signature Wedding Invitation
+# GudduMammu — Sambit & Suprabha | Royal Odia Signature Wedding Invitation
 
-A bespoke, interactive, royal Odia Hindu digital wedding invitation crafted for **Samit (Gudu) & Suprabha (Papa)** — **Sunday, 31 January 2027**.
+A bespoke, interactive, royal Odia Hindu digital wedding invitation crafted for **Sambit (Gudu) & Suprabha (Papa)** — **Sunday, 31 January 2027**.
 
 Made by **Digital Invites Maker — [Invitoq.com](https://invitoq.com)**.
 

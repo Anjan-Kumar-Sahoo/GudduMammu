@@ -67,7 +67,7 @@ export const MonogramSeal: React.FC<{
           ? 'bg-[#581C2C] text-[#FFF6E7]'
           : 'bg-[#FFF6E7] text-[#581C2C]'
       }`}
-      aria-label="Samit and Suprabha Monogram"
+      aria-label="Sambit and Suprabha Monogram"
     >
       <span
         className="pointer-events-none absolute inset-1 rounded-full border border-[#C5A059]/45"

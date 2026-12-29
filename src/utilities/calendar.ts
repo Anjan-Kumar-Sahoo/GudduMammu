@@ -33,13 +33,13 @@ export function buildCeremonyIcs(ceremony: CeremonyRecord): string {
       ? `${ceremony.venue.name}, ${ceremony.venue.address ?? ''}`
       : 'Venue to be confirmed';
 
-  const summary = `Samit & Suprabha — ${ceremony.title} (${ceremony.odiaTitle})`;
+  const summary = `Sambit & Suprabha — ${ceremony.title} (${ceremony.odiaTitle})`;
   const description = `${ceremony.description}\n\nDate: ${ceremony.dateDisplay}\nTime: ${ceremony.timeDisplay} IST`;
 
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Invitoq.com//Samit & Suprabha Signature Wedding//EN',
+    'PRODID:-//Invitoq.com//Sambit & Suprabha Signature Wedding//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VTIMEZONE',
@@ -52,7 +52,7 @@ export function buildCeremonyIcs(ceremony: CeremonyRecord): string {
     'END:STANDARD',
     'END:VTIMEZONE',
     'BEGIN:VEVENT',
-    `UID:${ceremony.id}-samit-suprabha-2027@invitoq.com`,
+    `UID:${ceremony.id}-sambit-suprabha-2027@invitoq.com`,
     `DTSTAMP:${nowStamp}`,
     `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
     `SUMMARY:${escapeIcsText(summary)}`,
@@ -69,7 +69,7 @@ export function downloadCeremonyIcs(ceremony: CeremonyRecord): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `samit-suprabha-${ceremony.id}.ics`;
+  link.download = `sambit-suprabha-${ceremony.id}.ics`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

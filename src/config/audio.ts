@@ -11,7 +11,7 @@ export interface AudioTrackConfig {
 }
 
 export const PRIMARY_SOUNDTRACK: AudioTrackConfig = {
-  id: 'samit-suprabha-theme',
+  id: 'sambit-suprabha-theme',
   title: 'Shubha Parinaya — Wedding Theme',
   subtitle: 'Traditional Instrumental Arrangement',
   src: '/audio/audio.mp3',

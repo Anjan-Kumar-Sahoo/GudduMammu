@@ -48,7 +48,7 @@ export const WeddingCountdown: React.FC = () => {
           The Auspicious Celebrations Have Begun
         </p>
         <p className="mt-1 text-sm text-[#6A4C43]">
-          Thank you for joining Samit &amp; Suprabha in their sacred union.
+          Thank you for joining Sambit &amp; Suprabha in their sacred union.
         </p>
       </div>
     );
@@ -63,7 +63,7 @@ export const WeddingCountdown: React.FC = () => {
 
   return (
     <section
-      aria-label="Countdown to Samit and Suprabha's Wedding"
+      aria-label="Countdown to Sambit and Suprabha's Wedding"
       className="mx-auto max-w-xl rounded-3xl border border-[#C5A059]/65 bg-[#FFF6E7]/90 px-4 py-6 text-center shadow-lg sm:px-8"
     >
       <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#96683D]">

@@ -7,10 +7,10 @@ export const WEDDING_CONFIG: WeddingConfig = {
     themeName: 'Shubha Parinaya — A Divine Journey of Togetherness',
   },
   couple: {
-    displayNames: 'Samit & Suprabha',
+    displayNames: 'Sambit & Suprabha',
     monogram: 'S & S',
     groom: {
-      firstName: 'Samit',
+      firstName: 'Sambit',
       nickname: 'Gudu',
       lineageLabel: 'Eldest son of',
       parents: ['Shri Sudhir Kumar Sahu', 'Smt. Sabita Sahu'],
@@ -49,7 +49,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
     ],
   },
   invitationMessage: [
-    'With the divine blessings of the Almighty and the love of our families, we cordially invite you to celebrate the auspicious wedding of Samit and Suprabha as they begin their beautiful journey of togetherness.',
+    'With the divine blessings of the Almighty and the love of our families, we cordially invite you to celebrate the auspicious wedding of Sambit and Suprabha as they begin their beautiful journey of togetherness.',
     'Your gracious presence and blessings will make this occasion truly special.',
   ],
   hosts: {
@@ -150,7 +150,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
       timeDisplay: '4:30 PM',
       isoStart: '2027-01-31T16:30:00+05:30',
       description:
-        'Beneath the sacred mandap, Samit and Suprabha unite in the timeless Odia Hindu rite of Panigrahana, blessed by family and tradition.',
+        'Beneath the sacred mandap, Sambit and Suprabha unite in the timeless Odia Hindu rite of Panigrahana, blessed by family and tradition.',
       venue: {
         confirmed: true,
         name: 'Sarojini Kalyan Mandap',
@@ -266,15 +266,15 @@ export const WEDDING_CONFIG: WeddingConfig = {
   },
   social: {
     proposedDomains: [
-      'samit-weds-suprabha.invitoq.com',
-      'samit-suprabha.invitoq.com',
+      'sambit-weds-suprabha.invitoq.com',
+      'sambit-suprabha.invitoq.com',
     ],
-    ogTitle: 'Samit & Suprabha | A Divine Wedding Celebration',
+    ogTitle: 'Sambit & Suprabha | A Divine Wedding Celebration',
     ogDescription:
       'Together with our families, we invite you to celebrate our auspicious wedding on 31 January 2027.',
     ogImage: '/social/og-preview.svg',
     whatsappShareLead:
-      'With immense joy and the blessings of our families, we invite you to celebrate the wedding of Samit & Suprabha on 31 January 2027.\n\nJoin us as we begin our beautiful journey together.\n\nExplore our wedding invitation:',
+      'With immense joy and the blessings of our families, we invite you to celebrate the wedding of Sambit & Suprabha on 31 January 2027.\n\nJoin us as we begin our beautiful journey together.\n\nExplore our wedding invitation:',
   },
 };
 

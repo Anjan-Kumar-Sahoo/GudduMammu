@@ -174,7 +174,7 @@ export const ShreeJagannathBlessingSanctuary: React.FC = () => (
     </h2>
 
     <p className="mx-auto mt-3 max-w-xl font-body text-sm leading-relaxed text-[#E6CEB3] sm:text-base">
-      May Lord Jagannath, Lord Balabhadra, and Devi Subhadra grace Samit &amp;
+      May Lord Jagannath, Lord Balabhadra, and Devi Subhadra grace Sambit &amp;
       Suprabha’s sacred union with eternal love, peace, prosperity, and
       auspicious beginnings.
     </p>
