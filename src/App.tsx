@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   BrowserRouter,
   Navigate,
@@ -8,23 +8,81 @@ import {
 } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { WeddingProvider, useWedding } from './store/WeddingContext';
+import type { ChapterSlug } from './types/wedding';
 import { LuxuryAtmosphere } from './scenes/LuxuryAtmosphere';
-import { FloatingMonogramMenu } from './components/navigation/FloatingMonogramMenu';
+import { SiteNavbar } from './components/navigation/SiteNavbar';
+import { SiteFooter } from './components/navigation/SiteFooter';
 import { AudioController } from './components/audio/AudioController';
 import { WelcomePage } from './pages/WelcomePage';
-import { HaldiPage } from './pages/HaldiPage';
-import { TraditionsPage } from './pages/TraditionsPage';
-import { WeddingPage } from './pages/WeddingPage';
-import { ReceptionPage } from './pages/ReceptionPage';
+import { StorySection } from './pages/StorySection';
+import { EventsSection } from './pages/EventsSection';
+import { FamiliesSection } from './pages/FamiliesSection';
+import { FamilyTreeSection } from './pages/FamilyTreeSection';
+import { GallerySection } from './pages/GallerySection';
+import { AdminPage } from './pages/AdminPage';
+
+const ROUTE_TO_CHAPTER: Record<string, ChapterSlug> = {
+  '/': 'welcome',
+  '/story': 'story',
+  '/events': 'events',
+  '/families': 'families',
+  '/family-tree': 'family-tree',
+  '/gallery': 'gallery',
+};
 
 const ExperienceShell: React.FC = () => {
   const location = useLocation();
-  const { hasOpenedGateway, openGateway, reducedMotion } = useWedding();
+  const {
+    hasOpenedGateway,
+    openGateway,
+    setActiveChapter,
+    reducedMotion,
+  } = useWedding();
 
   const [isOpeningGateway, setIsOpeningGateway] = useState(false);
   const [haldiBurst, setHaldiBurst] = useState(false);
-  const [traditionStage, setTraditionStage] = useState<0 | 1 | 2>(0);
   const [weddingBlessingActive, setWeddingBlessingActive] = useState(false);
+
+  const isAdminRoute = location.pathname === '/admin';
+  const sharedPhotoParam = new URLSearchParams(location.search).get('photo');
+
+  // If visiting a shared photo URL like /?photo={id}#gallery, route to /gallery?photo={id}
+  if (!isAdminRoute && location.pathname === '/' && sharedPhotoParam) {
+    return (
+      <Navigate
+        to={`/gallery?photo=${encodeURIComponent(sharedPhotoParam)}`}
+        replace
+      />
+    );
+  }
+
+  // Sync active chapter theme with current route
+  useEffect(() => {
+    if (isAdminRoute) return;
+    const chapter = ROUTE_TO_CHAPTER[location.pathname];
+    if (chapter) {
+      setActiveChapter(chapter);
+      if (chapter !== 'welcome' && !hasOpenedGateway) {
+        openGateway();
+      }
+    }
+  }, [isAdminRoute, location.pathname, hasOpenedGateway, openGateway, setActiveChapter]);
+
+  // Smooth-scroll to nested event anchors like /events#haldi
+  useEffect(() => {
+    if (isAdminRoute || !location.hash) return;
+    const targetId = location.hash.replace(/^#/, '');
+    const id = window.setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      }
+    }, 100);
+    return () => window.clearTimeout(id);
+  }, [isAdminRoute, location.pathname, location.hash, reducedMotion]);
 
   const handleTriggerOpenGateway = useCallback(() => {
     setIsOpeningGateway(true);
@@ -45,6 +103,16 @@ const ExperienceShell: React.FC = () => {
     window.setTimeout(() => setWeddingBlessingActive(false), 3200);
   }, []);
 
+  if (isAdminRoute) {
+    return (
+      <Routes>
+        <Route path="/admin" element={<AdminPage />} />
+      </Routes>
+    );
+  }
+
+  const showChrome = hasOpenedGateway || location.pathname !== '/';
+
   return (
     <div className="relative min-h-[100dvh] w-full overflow-x-hidden">
       {/* Serene VIP Atmospheric Backdrop */}
@@ -52,19 +120,17 @@ const ExperienceShell: React.FC = () => {
         burstActive={isOpeningGateway || haldiBurst || weddingBlessingActive}
       />
 
-      {/* Discreet Luxury Navigation */}
-      {(hasOpenedGateway || location.pathname !== '/') && (
-        <FloatingMonogramMenu />
-      )}
+      {/* Sticky Pattachitra-Trimmed Navigation Bar */}
+      {showChrome && <SiteNavbar />}
 
-      {/* Route Views with Silky Editorial Transitions */}
+      {/* Separate Pages with Smooth Transitions */}
       <AnimatePresence mode="wait">
-        <motion.div
+        <motion.main
           key={location.pathname}
           initial={reducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
+          transition={{ duration: 0.38, ease: 'easeOut' }}
         >
           <Routes location={location}>
             <Route
@@ -76,38 +142,46 @@ const ExperienceShell: React.FC = () => {
                 />
               }
             />
+            <Route path="/story" element={<StorySection />} />
             <Route
-              path="/haldi"
+              path="/events"
               element={
-                <HaldiPage
+                <EventsSection
                   haldiBurst={haldiBurst}
                   onTriggerHaldiBurst={handleHaldiBurst}
-                />
-              }
-            />
-            <Route
-              path="/traditions"
-              element={
-                <TraditionsPage
-                  traditionStage={traditionStage}
-                  onSelectStage={setTraditionStage}
-                />
-              }
-            />
-            <Route
-              path="/wedding"
-              element={
-                <WeddingPage
-                  blessingActive={weddingBlessingActive}
+                  weddingBlessingActive={weddingBlessingActive}
                   onShowerBlessings={handleShowerBlessings}
                 />
               }
             />
-            <Route path="/reception" element={<ReceptionPage />} />
+            <Route path="/families" element={<FamiliesSection />} />
+            <Route path="/family-tree" element={<FamilyTreeSection />} />
+            <Route path="/gallery" element={<GallerySection />} />
+
+            {/* Legacy ceremony route redirects */}
+            <Route
+              path="/haldi"
+              element={<Navigate to="/events#haldi" replace />}
+            />
+            <Route
+              path="/traditions"
+              element={<Navigate to="/events#traditions" replace />}
+            />
+            <Route
+              path="/wedding"
+              element={<Navigate to="/events#wedding" replace />}
+            />
+            <Route
+              path="/reception"
+              element={<Navigate to="/events#reception" replace />}
+            />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </motion.div>
+        </motion.main>
       </AnimatePresence>
+
+      {/* Heritage Footer */}
+      {showChrome && <SiteFooter />}
 
       {/* Single Persistent Music & SFX Controller */}
       <AudioController />

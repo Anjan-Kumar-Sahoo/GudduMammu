@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react';
@@ -17,7 +17,7 @@ import {
 } from '../components/decorative/SacredEmblems';
 import { TiltRoyalCard } from '../components/decorative/TiltRoyalCard';
 import { WeddingCountdown } from '../components/interactions/WeddingCountdown';
-import { ChapterFooterNav } from '../components/navigation/ChapterFooterNav';
+import { PhotoOfTheDayCard } from '../components/interactions/PhotoOfTheDayCard';
 import { triggerSubtleHaptic } from '../utilities/haptics';
 
 interface WelcomePageProps {
@@ -29,6 +29,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
   isOpeningGateway,
   onTriggerOpenGateway,
 }) => {
+  const navigate = useNavigate();
   const {
     hasOpenedGateway,
     skipGateway,
@@ -37,11 +38,12 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
     playChime,
     reducedMotion,
   } = useWedding();
-  const navigate = useNavigate();
 
-  useEffect(() => {
-    setActiveChapter('welcome');
-  }, [setActiveChapter]);
+  const goToPage = (slug: 'story' | 'events' | 'families' | 'family-tree' | 'gallery') => {
+    setActiveChapter(slug);
+    navigate(`/${slug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Opening Experience — Shree Ganesh ji Invocation + 3D Parting Royal Palace Doors
   if (!hasOpenedGateway) {
@@ -144,14 +146,46 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
     );
   }
 
-  const journeyChapters = WEDDING_CONFIG.chapters.filter(
-    (c) => c.slug !== 'welcome'
-  );
+  const journeySections = [
+    {
+      slug: 'story' as const,
+      eyebrow: 'Two Homes United',
+      title: 'Our Story',
+      odiaTitle: 'ଆମ କାହାଣୀ',
+    },
+    {
+      slug: 'events' as const,
+      eyebrow: '30 Jan – 3 Feb 2027',
+      title: 'Wedding Events & Rituals',
+      odiaTitle: 'ବିବାହ ଉତ୍ସବ',
+    },
+    {
+      slug: 'families' as const,
+      eyebrow: 'With Elders’ Blessings',
+      title: 'Our Families',
+      odiaTitle: 'ଆମ ପରିବାର',
+    },
+    {
+      slug: 'family-tree' as const,
+      eyebrow: 'Sacred Lineage',
+      title: 'Our Family Tree',
+      odiaTitle: 'ଆମ ବଂଶାବଳୀ',
+    },
+    {
+      slug: 'gallery' as const,
+      eyebrow: 'Shared Memories',
+      title: 'Celebration Gallery',
+      odiaTitle: 'ସ୍ମୃତିଚିତ୍ର ଗ୍ୟାଲେରୀ',
+    },
+  ];
 
   return (
-    <main className="relative z-20 mx-auto max-w-4xl px-4 pb-12 sm:px-6">
+    <section
+      id="welcome"
+      className="relative z-20 mx-auto max-w-4xl px-4 pb-12 sm:px-6"
+    >
       {/* Serene Royal Editorial Hero */}
-      <section className="flex min-h-[82dvh] flex-col items-center justify-center pb-8 pt-24 text-center">
+      <div className="flex min-h-[82dvh] flex-col items-center justify-center pb-8 pt-24 text-center">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -183,7 +217,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
           <span>Scroll to Explore</span>
           <ChevronDown size={18} className="animate-bounce text-[#C5A059]" />
         </div>
-      </section>
+      </div>
 
       <div className="space-y-12">
         {/* Shree Jagannath Mahaprabhu Presence & Divine Blessings */}
@@ -271,11 +305,13 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
 
         <WeddingCountdown />
 
+        <PhotoOfTheDayCard />
+
         {/* Interactive Wedding Journey */}
         <LuxuryStationeryFrame className="p-7 sm:p-10">
           <div className="text-center">
             <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#96683D]">
-              The Five Chapters
+              Explore Our Invitation
             </p>
             <h2 className="mt-1 font-display text-3xl font-semibold text-[#581C2C]">
               Explore the Celebrations
@@ -283,21 +319,20 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
           </div>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {journeyChapters.map((ch) => (
+            {journeySections.map((ch) => (
               <button
                 key={ch.slug}
                 type="button"
                 onClick={() => {
                   triggerSubtleHaptic(10);
                   playChime('soft');
-                  navigate(ch.route);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  goToPage(ch.slug);
                 }}
                 className="group flex items-center justify-between rounded-2xl border border-[#C5A059]/45 bg-[#FFF9EF]/90 p-5 text-left transition hover:-translate-y-0.5 hover:border-[#C5A059] hover:shadow-md"
               >
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-widest text-[#96683D]">
-                    Chapter 0{ch.index}
+                    {ch.eyebrow}
                   </span>
                   <h3 className="font-display text-xl font-semibold text-[#581C2C]">
                     {ch.title}
@@ -315,8 +350,6 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
           </div>
         </LuxuryStationeryFrame>
       </div>
-
-      <ChapterFooterNav />
-    </main>
+    </section>
   );
 };

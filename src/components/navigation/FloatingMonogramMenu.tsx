@@ -1,27 +1,31 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Sparkles, X } from 'lucide-react';
 import { WEDDING_CONFIG } from '../../config/wedding';
 import { CHAPTER_PALETTES } from '../../config/theme';
 import { useWedding } from '../../store/WeddingContext';
-import type { QualityTier } from '../../types/wedding';
+import type { ChapterSlug, QualityTier } from '../../types/wedding';
 import { triggerSubtleHaptic } from '../../utilities/haptics';
 
 export const FloatingMonogramMenu: React.FC = () => {
   const [open, setOpen] = useState(false);
-  const navigate = useNavigate();
-  const { activeChapter, qualityTier, setQualityTier, playChime } = useWedding();
+  const { activeChapter, setActiveChapter, qualityTier, setQualityTier, playChime } = useWedding();
 
   const currentChapter =
     WEDDING_CONFIG.chapters.find((c) => c.slug === activeChapter) ??
     WEDDING_CONFIG.chapters[0];
   const palette = CHAPTER_PALETTES[activeChapter];
 
-  const handleNavigate = (route: string) => {
+  const handleNavigate = (slug: ChapterSlug) => {
     triggerSubtleHaptic(10);
     playChime('soft');
     setOpen(false);
-    navigate(route);
+    setActiveChapter(slug);
+    const el = document.getElementById(slug);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    const nextHash = slug === 'welcome' ? '/' : `/#${slug}`;
+    window.history.replaceState(null, '', nextHash);
   };
 
   return (
@@ -86,7 +90,7 @@ export const FloatingMonogramMenu: React.FC = () => {
                   <li key={ch.slug}>
                     <button
                       type="button"
-                      onClick={() => handleNavigate(ch.route)}
+                      onClick={() => handleNavigate(ch.slug)}
                       className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left transition ${
                         active
                           ? 'bg-[#581C2C] text-[#FFF6E7]'

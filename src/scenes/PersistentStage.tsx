@@ -40,6 +40,38 @@ const SKY_PRESETS = {
     sunElevation: 0.28,
     isTwilight: false,
   },
+  story: {
+    topColor: '#EBD3B5',
+    midColor: '#F6E4CE',
+    bottomColor: '#FFF8ED',
+    sunColor: '#F3D299',
+    sunElevation: 0.3,
+    isTwilight: false,
+  },
+  events: {
+    topColor: '#EBC89D',
+    midColor: '#F5DEC0',
+    bottomColor: '#FFF5E6',
+    sunColor: '#FFC985',
+    sunElevation: 0.26,
+    isTwilight: false,
+  },
+  families: {
+    topColor: '#ECD2B3',
+    midColor: '#F5E1C8',
+    bottomColor: '#FFF8EE',
+    sunColor: '#F2CE96',
+    sunElevation: 0.3,
+    isTwilight: false,
+  },
+  'family-tree': {
+    topColor: '#E7D5BC',
+    midColor: '#F5E8D5',
+    bottomColor: '#FFF9F0',
+    sunColor: '#F0D5A2',
+    sunElevation: 0.32,
+    isTwilight: false,
+  },
   haldi: {
     topColor: '#D97C2B',
     midColor: '#F4B14A',
@@ -72,6 +104,14 @@ const SKY_PRESETS = {
     sunElevation: 0.45,
     isTwilight: false,
   },
+  gallery: {
+    topColor: '#EAD2B5',
+    midColor: '#F6E5CE',
+    bottomColor: '#FFF9F0',
+    sunColor: '#FFE8B6',
+    sunElevation: 0.35,
+    isTwilight: false,
+  },
 } as const;
 
 class CanvasErrorBoundary extends Component<
@@ -96,7 +136,18 @@ class CanvasErrorBoundary extends Component<
 }
 
 const CameraParallaxRig: React.FC<{
-  mode: 'opening' | 'welcome' | 'haldi' | 'traditions' | 'wedding' | 'reception';
+  mode:
+    | 'opening'
+    | 'welcome'
+    | 'story'
+    | 'events'
+    | 'families'
+    | 'family-tree'
+    | 'haldi'
+    | 'traditions'
+    | 'wedding'
+    | 'reception'
+    | 'gallery';
 }> = ({ mode }) => {
   const preset = SCENE_CAMERA_PRESETS[mode];
 

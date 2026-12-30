@@ -33,6 +33,46 @@ const ATMOSPHERE_THEMES: Record<ChapterSlug | 'opening', AtmosphereTheme> = {
     dustColor: '197, 160, 89',
     dark: false,
   },
+  story: {
+    gradient:
+      'radial-gradient(ellipse at 50% 18%, #FFFDF8 0%, #F9EDDA 52%, #EBD7B8 100%)',
+    vignette:
+      'radial-gradient(ellipse at 50% 50%, transparent 54%, rgba(168, 45, 45, 0.11) 100%)',
+    ornamentColor: '#A82D2D',
+    petalColors: ['rgba(197, 160, 89, 0.42)', 'rgba(168, 45, 45, 0.22)'],
+    dustColor: '197, 160, 89',
+    dark: false,
+  },
+  events: {
+    gradient:
+      'radial-gradient(ellipse at 50% 20%, #FFF9EC 0%, #F8E5C3 52%, #EBC796 100%)',
+    vignette:
+      'radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(88, 28, 44, 0.14) 100%)',
+    ornamentColor: '#C5A059',
+    petalColors: ['rgba(231, 172, 36, 0.42)', 'rgba(168, 45, 45, 0.28)'],
+    dustColor: '205, 160, 82',
+    dark: false,
+  },
+  families: {
+    gradient:
+      'radial-gradient(ellipse at 50% 18%, #FFFDF9 0%, #F7E8D2 52%, #E8D0B0 100%)',
+    vignette:
+      'radial-gradient(ellipse at 50% 50%, transparent 54%, rgba(88, 28, 44, 0.13) 100%)',
+    ornamentColor: '#581C2C',
+    petalColors: ['rgba(216, 180, 106, 0.4)', 'rgba(168, 45, 45, 0.22)'],
+    dustColor: '197, 160, 89',
+    dark: false,
+  },
+  'family-tree': {
+    gradient:
+      'radial-gradient(ellipse at 50% 18%, #FFFDF9 0%, #F4E9D6 54%, #E3D7C0 100%)',
+    vignette:
+      'radial-gradient(ellipse at 50% 50%, transparent 54%, rgba(23, 76, 67, 0.12) 100%)',
+    ornamentColor: '#174C43',
+    petalColors: ['rgba(197, 160, 89, 0.36)', 'rgba(23, 76, 67, 0.18)'],
+    dustColor: '197, 160, 89',
+    dark: false,
+  },
   haldi: {
     gradient:
       'radial-gradient(ellipse at 50% 20%, #FFF9E4 0%, #FCE9B5 48%, #F2CA74 100%)',
@@ -71,6 +111,16 @@ const ATMOSPHERE_THEMES: Record<ChapterSlug | 'opening', AtmosphereTheme> = {
     ornamentColor: '#205B4C',
     petalColors: ['rgba(232, 186, 165, 0.5)', 'rgba(255, 249, 239, 0.65)'],
     dustColor: '201, 155, 133',
+    dark: false,
+  },
+  gallery: {
+    gradient:
+      'radial-gradient(ellipse at 50% 18%, #FFFDF8 0%, #F8EBD8 52%, #EAD5B6 100%)',
+    vignette:
+      'radial-gradient(ellipse at 50% 50%, transparent 54%, rgba(88, 28, 44, 0.12) 100%)',
+    ornamentColor: '#A82D2D',
+    petalColors: ['rgba(197, 160, 89, 0.42)', 'rgba(168, 45, 45, 0.25)'],
+    dustColor: '197, 160, 89',
     dark: false,
   },
 };

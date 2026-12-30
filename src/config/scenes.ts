@@ -20,6 +20,26 @@ export const SCENE_CAMERA_PRESETS: Record<
     target: [0, 1.6, 0],
     fov: 42,
   },
+  story: {
+    position: [0, 2.3, 7.8],
+    target: [0, 1.5, 0],
+    fov: 42,
+  },
+  events: {
+    position: [0, 2.4, 7.9],
+    target: [0, 1.5, 0],
+    fov: 43,
+  },
+  families: {
+    position: [0, 2.3, 7.7],
+    target: [0, 1.5, 0],
+    fov: 42,
+  },
+  'family-tree': {
+    position: [0, 2.3, 8.1],
+    target: [0, 1.5, 0],
+    fov: 44,
+  },
   haldi: {
     position: [0, 2.3, 7.2],
     target: [0, 1.3, 0],
@@ -37,6 +57,11 @@ export const SCENE_CAMERA_PRESETS: Record<
   },
   reception: {
     position: [0, 2.5, 8.2],
+    target: [0, 1.5, 0],
+    fov: 42,
+  },
+  gallery: {
+    position: [0, 2.4, 8.0],
     target: [0, 1.5, 0],
     fov: 42,
   },

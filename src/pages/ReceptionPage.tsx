@@ -1,5 +1,4 @@
-import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, Home, MapPin, RotateCcw } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/wedding';
@@ -10,44 +9,49 @@ import {
   MonogramSeal,
 } from '../components/decorative/OdiaOrnaments';
 import { CeremonyActions } from '../components/interactions/CeremonyActions';
-import { ChapterFooterNav } from '../components/navigation/ChapterFooterNav';
 import { triggerSubtleHaptic } from '../utilities/haptics';
 
 export const ReceptionPage: React.FC = () => {
   const { setActiveChapter, replayExperience, playChime, reducedMotion } =
     useWedding();
-  const navigate = useNavigate();
 
   const receptionCeremony = WEDDING_CONFIG.ceremonies.find(
     (c) => c.id === 'reception'
   )!;
 
-  useEffect(() => {
-    setActiveChapter('reception');
-  }, [setActiveChapter]);
-
   const handleReturnWelcome = () => {
     triggerSubtleHaptic(10);
     playChime('soft');
-    navigate('/');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setActiveChapter('welcome');
+    const el = document.getElementById('welcome');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.history.replaceState(null, '', '/');
   };
 
   const handleReplay = () => {
     triggerSubtleHaptic(14);
     playChime('celebration');
+    setActiveChapter('welcome');
     replayExperience();
-    navigate('/');
+    window.history.replaceState(null, '', '/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <main className="relative z-20 mx-auto max-w-4xl px-4 pb-12 sm:px-6">
+    <section
+      id="reception"
+      className="relative z-20 mx-auto max-w-4xl px-4 pb-12 sm:px-6"
+    >
       {/* Serene Daylight Reception Hero */}
-      <section className="flex min-h-[72dvh] flex-col items-center justify-center pb-8 pt-24 text-center">
+      <div className="flex min-h-[72dvh] flex-col items-center justify-center pb-8 pt-24 text-center">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
           className="w-full max-w-xl"
         >
@@ -71,7 +75,7 @@ export const ReceptionPage: React.FC = () => {
           <span>Scroll for Details</span>
           <ChevronDown size={18} className="animate-bounce text-[#205B4C]" />
         </div>
-      </section>
+      </div>
 
       <div className="space-y-10">
         <LuxuryStationeryFrame className="px-7 py-10 text-center sm:px-10">
@@ -178,8 +182,6 @@ export const ReceptionPage: React.FC = () => {
           </p>
         </LuxuryStationeryFrame>
       </div>
-
-      <ChapterFooterNav />
-    </main>
+    </section>
   );
 };

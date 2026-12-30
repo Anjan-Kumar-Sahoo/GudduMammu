@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, Heart, MapPin, Sparkles } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/wedding';
@@ -10,7 +10,6 @@ import {
 } from '../components/decorative/OdiaOrnaments';
 import { CeremonyActions } from '../components/interactions/CeremonyActions';
 import { DigitalBlessingsPanel } from '../components/interactions/DigitalBlessingsPanel';
-import { ChapterFooterNav } from '../components/navigation/ChapterFooterNav';
 import { triggerSubtleHaptic } from '../utilities/haptics';
 
 interface WeddingPageProps {
@@ -22,16 +21,12 @@ export const WeddingPage: React.FC<WeddingPageProps> = ({
   blessingActive,
   onShowerBlessings,
 }) => {
-  const { setActiveChapter, playChime, reducedMotion } = useWedding();
+  const { playChime, reducedMotion } = useWedding();
   const [blessingRevealed, setBlessingRevealed] = useState(false);
 
   const weddingCeremony = WEDDING_CONFIG.ceremonies.find(
     (c) => c.id === 'wedding'
   )!;
-
-  useEffect(() => {
-    setActiveChapter('wedding');
-  }, [setActiveChapter]);
 
   const handleShower = () => {
     triggerSubtleHaptic([15, 30, 15]);
@@ -41,12 +36,21 @@ export const WeddingPage: React.FC<WeddingPageProps> = ({
   };
 
   return (
-    <main className="relative z-20 mx-auto max-w-4xl px-4 pb-12 text-[#FFF6E7] sm:px-6">
+    <section
+      id="wedding"
+      className="relative z-20 mx-auto max-w-4xl px-4 pb-12 text-[#FFF6E7] sm:px-6"
+    >
+      {/* Subtle dark royal maroon backdrop for strong contrast across section boundaries */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 inset-y-4 -z-10 rounded-[2.5rem] bg-gradient-to-b from-[#4A1B31]/90 via-[#3C192B]/95 to-[#2B0F1C]/90 shadow-2xl sm:inset-x-2"
+      />
       {/* Serene Royal Maroon & Gold Hero */}
-      <section className="flex min-h-[75dvh] flex-col items-center justify-center pb-8 pt-24 text-center">
+      <div className="flex min-h-[75dvh] flex-col items-center justify-center pb-8 pt-24 text-center">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.75 }}
           className="w-full max-w-xl"
         >
@@ -75,7 +79,7 @@ export const WeddingPage: React.FC<WeddingPageProps> = ({
           <span>Scroll for Details</span>
           <ChevronDown size={18} className="animate-bounce text-[#D8B46A]" />
         </div>
-      </section>
+      </div>
 
       <div className="space-y-10">
         <LuxuryStationeryFrame dark className="px-7 py-10 text-center sm:px-10">
@@ -131,8 +135,6 @@ export const WeddingPage: React.FC<WeddingPageProps> = ({
 
         <DigitalBlessingsPanel dark />
       </div>
-
-      <ChapterFooterNav />
-    </main>
+    </section>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/wedding';
@@ -8,7 +8,6 @@ import {
   LuxuryStationeryFrame,
 } from '../components/decorative/OdiaOrnaments';
 import { CeremonyActions } from '../components/interactions/CeremonyActions';
-import { ChapterFooterNav } from '../components/navigation/ChapterFooterNav';
 import { triggerSubtleHaptic } from '../utilities/haptics';
 
 interface TraditionsPageProps {
@@ -20,23 +19,23 @@ export const TraditionsPage: React.FC<TraditionsPageProps> = ({
   traditionStage,
   onSelectStage,
 }) => {
-  const { setActiveChapter, playChime, reducedMotion } = useWedding();
+  const { playChime, reducedMotion } = useWedding();
 
   const traditions = WEDDING_CONFIG.ceremonies.filter(
     (c) => c.chapterSlug === 'traditions'
   );
 
-  useEffect(() => {
-    setActiveChapter('traditions');
-  }, [setActiveChapter]);
-
   return (
-    <main className="relative z-20 mx-auto max-w-4xl px-4 pb-12 sm:px-6">
+    <section
+      id="traditions"
+      className="relative z-20 mx-auto max-w-4xl px-4 pb-12 sm:px-6"
+    >
       {/* Serene Editorial Hero */}
-      <section className="flex min-h-[72dvh] flex-col items-center justify-center pb-8 pt-24 text-center">
+      <div className="flex min-h-[72dvh] flex-col items-center justify-center pb-8 pt-24 text-center">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
           className="w-full max-w-xl"
         >
@@ -59,7 +58,7 @@ export const TraditionsPage: React.FC<TraditionsPageProps> = ({
           <span>Scroll for Rituals</span>
           <ChevronDown size={18} className="animate-bounce text-[#A43C32]" />
         </div>
-      </section>
+      </div>
 
       <LuxuryStationeryFrame className="px-6 py-9 text-center sm:px-10">
         <JhotiDivider className="my-2" />
@@ -148,8 +147,6 @@ export const TraditionsPage: React.FC<TraditionsPageProps> = ({
           })}
         </div>
       </LuxuryStationeryFrame>
-
-      <ChapterFooterNav />
-    </main>
+    </section>
   );
 };

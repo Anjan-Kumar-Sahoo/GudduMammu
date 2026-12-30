@@ -1,9 +1,14 @@
 export type ChapterSlug =
   | 'welcome'
+  | 'story'
+  | 'events'
+  | 'families'
+  | 'family-tree'
   | 'haldi'
   | 'traditions'
   | 'wedding'
-  | 'reception';
+  | 'reception'
+  | 'gallery';
 
 export type CeremonyId =
   | 'haldi'

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, Flower2, Sparkles } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/wedding';
@@ -8,7 +8,6 @@ import {
   LuxuryStationeryFrame,
 } from '../components/decorative/OdiaOrnaments';
 import { CeremonyActions } from '../components/interactions/CeremonyActions';
-import { ChapterFooterNav } from '../components/navigation/ChapterFooterNav';
 import { triggerSubtleHaptic } from '../utilities/haptics';
 
 interface HaldiPageProps {
@@ -20,14 +19,10 @@ export const HaldiPage: React.FC<HaldiPageProps> = ({
   haldiBurst,
   onTriggerHaldiBurst,
 }) => {
-  const { setActiveChapter, playChime, reducedMotion } = useWedding();
+  const { playChime, reducedMotion } = useWedding();
   const [bowlMessageVisible, setBowlMessageVisible] = useState(false);
 
   const haldiCeremony = WEDDING_CONFIG.ceremonies.find((c) => c.id === 'haldi')!;
-
-  useEffect(() => {
-    setActiveChapter('haldi');
-  }, [setActiveChapter]);
 
   const handleBowlInteract = () => {
     triggerSubtleHaptic([12, 24]);
@@ -37,12 +32,16 @@ export const HaldiPage: React.FC<HaldiPageProps> = ({
   };
 
   return (
-    <main className="relative z-20 mx-auto max-w-3xl px-4 pb-12 sm:px-6">
+    <section
+      id="haldi"
+      className="relative z-20 mx-auto max-w-3xl px-4 pb-12 sm:px-6"
+    >
       {/* Serene Editorial Hero */}
-      <section className="flex min-h-[72dvh] flex-col items-center justify-center pb-8 pt-24 text-center">
+      <div className="flex min-h-[72dvh] flex-col items-center justify-center pb-8 pt-24 text-center">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
           className="w-full max-w-xl"
         >
@@ -65,7 +64,7 @@ export const HaldiPage: React.FC<HaldiPageProps> = ({
           <span>Scroll for Details</span>
           <ChevronDown size={18} className="animate-bounce text-[#A85B35]" />
         </div>
-      </section>
+      </div>
 
       <LuxuryStationeryFrame className="px-7 py-10 text-center sm:px-10">
         <div className="mx-auto max-w-md rounded-2xl border border-[#E7AC24]/45 bg-[#FFF9E6]/90 px-6 py-5">
@@ -125,8 +124,6 @@ export const HaldiPage: React.FC<HaldiPageProps> = ({
 
         <CeremonyActions ceremony={haldiCeremony} />
       </LuxuryStationeryFrame>
-
-      <ChapterFooterNav />
-    </main>
+    </section>
   );
 };

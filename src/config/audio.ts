@@ -32,6 +32,22 @@ export const CHAPTER_MUSICAL_MOODS: Record<
     atmosphere: 'Gentle Odissi-inspired instrumental',
     suggestedInstruments: 'Bansuri, Veena, Mardala',
   },
+  story: {
+    atmosphere: 'Warm melodic flute and veena',
+    suggestedInstruments: 'Bansuri, Veena',
+  },
+  events: {
+    atmosphere: 'Festive Odia folk and ceremonial Mahuri',
+    suggestedInstruments: 'Mahuri, Mardala, Manjira',
+  },
+  families: {
+    atmosphere: 'Graceful traditional instrumental',
+    suggestedInstruments: 'Sitar, Bansuri, Tanpura',
+  },
+  'family-tree': {
+    atmosphere: 'Serene heritage tanpura and flute',
+    suggestedInstruments: 'Tanpura, Bansuri',
+  },
   haldi: {
     atmosphere: 'Festive Odia folk-inspired percussion',
     suggestedInstruments: 'Mardala, Manjira, Bansuri',
@@ -47,6 +63,10 @@ export const CHAPTER_MUSICAL_MOODS: Record<
   reception: {
     atmosphere: 'Romantic Indian instrumental',
     suggestedInstruments: 'Sitar, Bansuri, Veena',
+  },
+  gallery: {
+    atmosphere: 'Warm nostalgic instrumental reprise',
+    suggestedInstruments: 'Bansuri, Sitar, Tanpura',
   },
   closing: {
     atmosphere: 'Soft reprise of the opening melody',
