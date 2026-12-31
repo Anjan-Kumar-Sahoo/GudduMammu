@@ -272,75 +272,75 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
         {/* 3. Main Wedding & Panigrahana (Royal Maroon Centerpiece) */}
         {showWedding && (
           <div id="wedding" className="scroll-mt-24 space-y-6">
-            <LuxuryStationeryFrame
-              dark
-              className="px-6 py-9 text-center text-[#FFF6E7] sm:px-10 sm:py-11"
-            >
-              <p className="inline-block rounded-full border border-[#D8B46A]/60 bg-[#D8B46A]/15 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-[#E8C982]">
-                The Sacred Union · Two Souls, One Journey
-              </p>
-
-              <h4 className="mt-3 font-odia text-4xl font-bold text-[#E8C982] sm:text-5xl">
-                {wedding.odiaTitle}
-              </h4>
-              <h5 className="mt-1 font-display text-3xl font-bold sm:text-4xl">
-                {wedding.title}
-              </h5>
-
-              <div className="mx-auto mt-5 inline-block rounded-2xl border border-[#D8B46A]/65 bg-[#2B0F1C]/75 px-6 py-3">
-                <p className="font-display text-2xl font-bold tracking-[0.28em] text-[#E8C982]">
-                  {WEDDING_CONFIG.primaryDate.numericDisplay}
+              <LuxuryStationeryFrame
+                dark
+                className="overflow-hidden bg-gradient-to-b from-[#4E162B] via-[#3A1222] to-[#240A15] px-6 py-10 text-center text-[#FFF6E7] sm:px-10 sm:py-12"
+              >
+                <p className="inline-block rounded-full border border-[#E8C982]/70 bg-[#E8C982]/15 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-[#E8C982]">
+                  The Sacred Union · Two Souls, One Journey
                 </p>
-                <p className="mt-0.5 text-xs uppercase tracking-widest text-[#E6CEB3]">
-                  {wedding.dateDisplay} · {wedding.timeDisplay} IST
-                </p>
-              </div>
 
-              <p className="mx-auto mt-4 max-w-xl font-body text-sm leading-relaxed text-[#E6CEB3]">
-                {wedding.description}
-              </p>
+                <h4 className="mt-3 font-odia text-4xl font-bold text-[#E8C982] sm:text-5xl">
+                  {wedding.odiaTitle}
+                </h4>
+                <h5 className="mt-1 font-display text-3xl font-bold text-[#FFF6E7] sm:text-5xl">
+                  {wedding.title}
+                </h5>
 
-              <JhotiDivider light className="my-5" />
-
-              <CoupleIllustration variant="wedding" />
-
-              <div className="mx-auto mt-6 max-w-lg rounded-2xl border border-[#D8B46A]/45 bg-[#4A172B]/70 px-6 py-5">
-                <p className="flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#E8C982]">
-                  <MapPin size={14} />
-                  Wedding Venue
-                </p>
-                <p className="mt-1 font-display text-2xl font-semibold text-[#FFF6E7]">
-                  {wedding.venue.name}
-                </p>
-                <p className="mt-0.5 text-sm text-[#E6CEB3]">
-                  {wedding.venue.address}
-                </p>
-              </div>
-
-              <div className="mt-6">
-                <button
-                  type="button"
-                  onClick={handleShower}
-                  disabled={weddingBlessingActive}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#D8B46A] px-6 py-2.5 text-sm font-semibold text-[#2A0E1B] shadow-lg transition hover:bg-[#E8C982] disabled:opacity-75"
-                >
-                  <Sparkles size={15} />
-                  Shower Your Blessings
-                </button>
-                {blessingRevealed && (
-                  <p
-                    role="status"
-                    aria-live="polite"
-                    className="mt-3 flex items-center justify-center gap-1.5 font-display text-base italic text-[#FFF6E7]"
-                  >
-                    <Heart size={15} className="text-[#E4A052]" fill="#E4A052" />
-                    “May love, happiness and togetherness fill every chapter.”
+                <div className="mx-auto mt-5 inline-block rounded-2xl border border-[#E8C982]/70 bg-[#1E0812]/90 px-7 py-3.5 shadow-lg">
+                  <p className="font-display text-2xl font-bold tracking-[0.28em] text-[#E8C982] sm:text-3xl">
+                    {WEDDING_CONFIG.primaryDate.numericDisplay}
                   </p>
-                )}
-              </div>
+                  <p className="mt-1 text-xs font-medium uppercase tracking-widest text-[#F5E6CC]">
+                    {wedding.dateDisplay} · {wedding.timeDisplay} IST
+                  </p>
+                </div>
 
-              <CeremonyActions ceremony={wedding} showShare dark />
-            </LuxuryStationeryFrame>
+                <p className="mx-auto mt-5 max-w-xl font-body text-sm leading-relaxed text-[#F5E6CC] sm:text-base">
+                  {wedding.description}
+                </p>
+
+                <JhotiDivider light className="my-6" />
+
+                <CoupleIllustration variant="wedding" />
+
+                <div className="mx-auto mt-7 max-w-lg rounded-2xl border border-[#E8C982]/55 bg-[#1E0812]/80 px-6 py-5 shadow-lg">
+                  <p className="flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#E8C982]">
+                    <MapPin size={14} />
+                    Wedding Venue
+                  </p>
+                  <p className="mt-1.5 font-display text-2xl font-bold text-[#FFF6E7]">
+                    {wedding.venue.name}
+                  </p>
+                  <p className="mt-1 text-sm text-[#F5E6CC]">
+                    {wedding.venue.address}
+                  </p>
+                </div>
+
+                <div className="mt-6">
+                  <button
+                    type="button"
+                    onClick={handleShower}
+                    disabled={weddingBlessingActive}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#F3D999] bg-gradient-to-r from-[#C5A059] via-[#E8C982] to-[#C5A059] px-7 py-3 text-sm font-bold text-[#2A0E1B] shadow-lg transition hover:brightness-110 disabled:opacity-75"
+                  >
+                    <Sparkles size={15} />
+                    Shower Your Blessings
+                  </button>
+                  {blessingRevealed && (
+                    <p
+                      role="status"
+                      aria-live="polite"
+                      className="mt-3 flex items-center justify-center gap-1.5 font-display text-lg italic text-[#FFF6E7]"
+                    >
+                      <Heart size={16} className="text-[#E4A052]" fill="#E4A052" />
+                      “May love, happiness and togetherness fill every chapter.”
+                    </p>
+                  )}
+                </div>
+
+                <CeremonyActions ceremony={wedding} showShare dark />
+              </LuxuryStationeryFrame>
 
             <DigitalBlessingsPanel dark />
           </div>

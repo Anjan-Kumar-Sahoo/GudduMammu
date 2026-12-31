@@ -150,7 +150,7 @@ export const FamiliesSection: React.FC = () => {
         {/* Unity Banner */}
         <LuxuryStationeryFrame
           dark
-          className="px-6 py-10 text-center sm:px-10"
+          className="bg-gradient-to-b from-[#4E162B] via-[#3A1222] to-[#240A15] px-6 py-9 text-center text-[#FFF6E7] sm:px-10"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E8C982]">
             Jagannath Prasad · Buguda
@@ -159,14 +159,14 @@ export const FamiliesSection: React.FC = () => {
             Two Families, One Beautiful Beginning
           </h4>
           <KalingaTempleCrest dark className="my-4" />
-          <p className="mx-auto max-w-2xl font-display text-base italic leading-relaxed text-[#F5E6CC] sm:text-lg">
+          <p className="mx-auto max-w-2xl font-display text-base italic leading-relaxed text-[#FFF6E7] sm:text-lg">
             “Through the sacred union of {groom.firstName} and{' '}
             {bride.firstName}, two loving homes unite into one extended family
             bound by respect, blessings, and joy.”
           </p>
-          <p className="mt-3 text-xs text-[#E6CEB3]">
+          <p className="mt-3 text-xs text-[#F5E6CC]">
             With warmest regards from:{' '}
-            <strong className="text-[#FFF6E7]">
+            <strong className="text-[#E8C982]">
               {WEDDING_CONFIG.acknowledgements.join(' · ')}
             </strong>{' '}
             &amp; the entire Sahu family.
@@ -174,7 +174,7 @@ export const FamiliesSection: React.FC = () => {
           <button
             type="button"
             onClick={goToFamilyTree}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C5A059] via-[#E8C982] to-[#C5A059] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#2B0F1C] shadow-lg transition hover:brightness-110"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#F3D999] bg-gradient-to-r from-[#C5A059] via-[#E8C982] to-[#C5A059] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#2B0F1C] shadow-lg transition hover:brightness-110"
           >
             <Users size={15} />
             Explore Our Family Tree

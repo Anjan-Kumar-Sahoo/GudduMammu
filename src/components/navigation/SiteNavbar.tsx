@@ -221,7 +221,7 @@ export const SiteNavbar: React.FC = () => {
       {mobileOpen && (
         <nav
           aria-label="Mobile wedding sections"
-          className="border-t border-[#C5A059]/40 bg-[#FFF6E7]/98 px-4 pb-5 pt-3 text-[#3E2924] shadow-2xl backdrop-blur-xl lg:hidden"
+          className="border-t border-[#C5A059]/45 bg-[#FFF6E7] px-4 pb-5 pt-3 text-[#3E2924] shadow-2xl lg:hidden"
         >
           <ul className="grid grid-cols-2 gap-2">
             {NAV_ITEMS.map((item) => {

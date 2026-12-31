@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Heart, MapPin, Sparkles } from 'lucide-react';
+import { Heart, MapPin } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/wedding';
 import { useWedding } from '../store/WeddingContext';
 import { LuxuryStationeryFrame } from '../components/decorative/OdiaOrnaments';
@@ -8,10 +8,7 @@ import {
   KalingaTempleCrest,
   PattachitraBorderBand,
 } from '../components/decorative/PattachitraPatterns';
-import {
-  CoupleHumanLogo,
-  OdishaHeritageMap,
-} from '../components/decorative/CoupleHumanLogo';
+import { CoupleHumanLogo } from '../components/decorative/CoupleHumanLogo';
 
 export const StorySection: React.FC = () => {
   const { reducedMotion } = useWedding();
@@ -28,9 +25,9 @@ export const StorySection: React.FC = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.7 }}
-        className="overflow-hidden rounded-3xl border border-[#C5A059]/60 bg-gradient-to-b from-[#4A172B] via-[#3A1222] to-[#2B0F1C] text-center text-[#FFF6E7] shadow-xl"
+        className="overflow-hidden rounded-3xl border border-[#C5A059]/65 bg-gradient-to-b from-[#4A172B] via-[#3A1222] to-[#2B0F1C] text-center text-[#FFF6E7] shadow-xl"
       >
-        <div className="px-6 py-10 sm:py-12">
+        <div className="px-6 py-9 sm:py-11">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E8C982]">
             Two Souls · Two Homes · One Sacred Bond
           </p>
@@ -125,63 +122,13 @@ export const StorySection: React.FC = () => {
           </LuxuryStationeryFrame>
         </div>
 
-        {/* Sacred Journey Across Ganjam, Odisha */}
-        <LuxuryStationeryFrame className="p-6 sm:p-9">
-          <div className="text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#A82D2D]">
-              Sacred Journey Across Ganjam, Odisha
-            </p>
-            <h4 className="mt-1 font-display text-2xl font-bold text-[#581C2C] sm:text-3xl">
-              From Jagannath Prasad to Buguda
-            </h4>
-            <p className="mx-auto mt-1.5 max-w-2xl text-xs leading-relaxed text-[#6A4C43] sm:text-sm">
-              Two cherished homes in southern Odisha come together in a
-              celebration rooted in Jagannath culture, temple blessings, and
-              lifelong togetherness.
-            </p>
-          </div>
-
-          <div className="mt-7 grid items-center gap-7 md:grid-cols-2">
-            {/* Geographically Proportioned Odisha Map */}
-            <div className="mx-auto w-full max-w-md">
-              <OdishaHeritageMap />
-            </div>
-
-            <div className="space-y-4">
-              <div className="rounded-2xl border border-[#C5A059]/45 bg-[#FFF9EF] p-5">
-                <p className="inline-flex items-center gap-1.5 text-sm font-bold text-[#174C43]">
-                  <MapPin size={15} className="text-[#C5A059]" />
-                  Jagannath Prasad, Ganjam
-                </p>
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#96683D]">
-                  Groom&apos;s Hometown · {groom.firstName}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#6A4C43] sm:text-sm">
-                  Home to the Sahu family, blessed with warmth, kinship, and
-                  devotion to Shree Jagannath Mahaprabhu.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-[#C5A059]/45 bg-[#FFF9EF] p-5">
-                <p className="inline-flex items-center gap-1.5 text-sm font-bold text-[#581C2C]">
-                  <MapPin size={15} className="text-[#C5A059]" />
-                  Buguda, Ganjam
-                </p>
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#96683D]">
-                  Bride&apos;s Hometown · {bride.firstName}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#6A4C43] sm:text-sm">
-                  A serene town rich in Odisha&apos;s temple heritage and
-                  traditions — home to Suprabha and her loving family.
-                </p>
-              </div>
-
-              <div className="flex items-center justify-center gap-2 rounded-full bg-[#581C2C] px-5 py-2.5 text-xs font-semibold text-[#FFF6E7] shadow-md">
-                <Sparkles size={14} className="text-[#E8C982]" />
-                Two Sacred Homes, Forever Connected in Love
-              </div>
-            </div>
-          </div>
+        {/* Uploaded Odisha Journey Map Image */}
+        <LuxuryStationeryFrame className="overflow-hidden p-2 sm:p-3">
+          <img
+            src="/images/odisha-journey-map.jpg"
+            alt="Sacred Journey Across Ganjam, Odisha — From Jagannath Prasad to Buguda"
+            className="block h-auto w-full rounded-[22px] object-contain"
+          />
         </LuxuryStationeryFrame>
 
         <KalingaTempleCrest />

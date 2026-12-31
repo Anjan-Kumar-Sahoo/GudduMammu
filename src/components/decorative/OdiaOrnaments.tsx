@@ -11,8 +11,8 @@ export const LuxuryStationeryFrame: React.FC<{
     <div
       className={`relative rounded-[28px] border shadow-2xl backdrop-blur-md ${
         dark
-          ? 'border-[#D8B46A]/55 bg-[#2A0E1B]/82 text-[#FFF6E7]'
-          : 'border-[#C5A059]/60 bg-[#FFFDF8]/88 text-[#3E2924]'
+          ? 'border-[#D8B46A]/65 bg-[#2B0F1C]/95 text-[#FFF6E7]'
+          : 'border-[#C5A059]/65 bg-[#FFFDF8]/95 text-[#3E2924]'
       } ${className}`}
     >
       {/* Delicate inner hairline border */}
@@ -250,105 +250,30 @@ export const CoupleIllustration: React.FC<{
   variant?: 'welcome' | 'wedding' | 'reception';
 }> = ({ variant = 'welcome' }) => {
   const isDark = variant === 'wedding';
-  const frameBg = isDark
-    ? 'bg-[#3C192B]/80 border-[#D1AF63]/60'
-    : 'bg-[#FFF7EA]/90 border-[#C5A059]/60';
 
   return (
     <figure
-      className={`mx-auto max-w-md rounded-3xl border p-5 text-center shadow-lg ${frameBg}`}
+      className={`mx-auto max-w-sm overflow-hidden rounded-3xl border p-3 text-center shadow-2xl sm:max-w-md ${
+        isDark
+          ? 'border-[#E8C982]/75 bg-gradient-to-b from-[#4E162B] to-[#260B17]'
+          : 'border-[#C5A059]/75 bg-gradient-to-b from-[#FFFDF9] to-[#F7E9D3]'
+      }`}
     >
-      <svg
-        viewBox="0 0 280 200"
-        className="mx-auto h-48 w-full max-w-[260px]"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label="Khanti Odia Bahaghara"
-      >
-        {/* Heritage Arch Backdrop */}
-        <path
-          d="M40 190 L40 90 Q40 24 140 18 Q240 24 240 90 L240 190 Z"
-          fill={isDark ? '#581C2C' : '#F6E7D1'}
-          stroke="#C5A059"
-          strokeWidth="2"
+      <div className="relative overflow-hidden rounded-2xl border border-[#D8B46A]/60 shadow-inner">
+        <img
+          src="/images/odia-wedding-couple.gif"
+          alt="Animated Odia bride and groom wedding fire ritual beneath a Shree Jagannath carved mandap arch"
+          className="block h-auto w-full object-cover"
         />
-        <path
-          d="M52 190 L52 94 Q52 38 140 32 Q228 38 228 94 L228 190"
-          stroke="#C5A059"
-          strokeWidth="1"
-          strokeDasharray="4 4"
-        />
-
-        {/* Groom (Ivory & Muted Gold Attire) */}
-        <g transform="translate(82, 64)">
-          {/* Mukut / Crown */}
-          <path d="M18 14 L26 2 L34 14 Z" fill="#C5A059" />
-          {/* Head */}
-          <circle cx="26" cy="22" r="11" fill="#E8B896" />
-          {/* Kurta / Sherwani */}
-          <path
-            d="M8 38 Q26 32 44 38 L48 118 L4 118 Z"
-            fill="#FFF7EA"
-            stroke="#C5A059"
-            strokeWidth="1.5"
-          />
-          {/* Gold Stole / Uttariya */}
-          <path
-            d="M14 37 Q26 56 38 37 L42 96 L34 96 L26 58 L18 96 L10 96 Z"
-            fill="#D1AF63"
-            fillOpacity="0.55"
-          />
-          {/* Garland */}
-          <path
-            d="M17 38 Q26 56 35 38"
-            stroke="#F49B26"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-        </g>
-
-        {/* Bride (Traditional Maroon, Red & Gold Odia Bridal Attire) */}
-        <g transform="translate(148, 70)">
-          {/* Hair & Maang Tikka */}
-          <circle cx="26" cy="20" r="11.5" fill="#2A1916" />
-          <circle cx="26" cy="22" r="10.5" fill="#E8B896" />
-          <circle cx="26" cy="14" r="2.2" fill="#D1AF63" />
-          {/* Bridal Veil / Odhni */}
-          <path
-            d="M12 18 Q26 4 40 18 L52 112 L6 112 Z"
-            fill="#A82D2D"
-            fillOpacity="0.28"
-          />
-          {/* Bridal Saree */}
-          <path
-            d="M10 36 Q26 31 42 36 L49 112 L3 112 Z"
-            fill="#A72B30"
-            stroke="#D1AF63"
-            strokeWidth="1.5"
-          />
-          {/* Gold Zari Border */}
-          <path
-            d="M12 36 L38 112"
-            stroke="#D1AF63"
-            strokeWidth="3"
-            strokeOpacity="0.85"
-          />
-          {/* Garland */}
-          <path
-            d="M17 36 Q26 52 35 36"
-            stroke="#FFF6E7"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        </g>
-      </svg>
+      </div>
       <figcaption
-        className={`mt-2 text-xs italic ${
-          isDark ? 'text-[#E6CEB3]' : 'text-[#6A4C43]'
+        className={`mt-2.5 flex items-center justify-center gap-2 text-xs font-medium italic tracking-wide ${
+          isDark ? 'text-[#E8C982]' : 'text-[#581C2C]'
         }`}
       >
-        Khanti Odia Bahaghara
+        <span>✦</span>
+        <span>Khanti Odia Bahaghara · ଶୁଭ ପାଣିଗ୍ରହଣ</span>
+        <span>✦</span>
       </figcaption>
     </figure>
   );
