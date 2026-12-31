@@ -16,8 +16,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import {
-  getDriveFullResUrl,
-  getDriveThumbnailUrl,
+  getPublicViewUrl,
   type GuestPhotoRecord,
   type PhotoStatus,
 } from '../../types/photos';
@@ -32,6 +31,10 @@ export interface PhotoViewerProps {
   nextPhoto?: GuestPhotoRecord | null;
   isFeatured?: boolean;
   showStatusBadge?: boolean;
+  showDownloadButton?: boolean;
+  requireAuthPreview?: boolean;
+  imageSrcOverride?: string | null;
+  externalImageError?: string | null;
   titleLabel?: string;
   categoryLabel?: string | null;
   onClose: () => void;
@@ -82,6 +85,10 @@ export const PhotoViewer: React.FC<PhotoViewerProps> = ({
   nextPhoto,
   isFeatured = false,
   showStatusBadge = false,
+  showDownloadButton = true,
+  requireAuthPreview = false,
+  imageSrcOverride = null,
+  externalImageError = null,
   titleLabel = 'Wedding Memories',
   categoryLabel = null,
   onClose,
@@ -91,7 +98,6 @@ export const PhotoViewer: React.FC<PhotoViewerProps> = ({
   noticeMessage,
   blockEscapeClose = false,
 }) => {
-  const [imgSrcIndex, setImgSrcIndex] = useState<0 | 1>(0);
   const [imgLoading, setImgLoading] = useState(true);
   const [imgError, setImgError] = useState(false);
   const [dimensions, setDimensions] = useState<{ w: number; h: number } | null>(
@@ -130,7 +136,6 @@ export const PhotoViewer: React.FC<PhotoViewerProps> = ({
 
   // Reset image & zoom state when switching photos
   useEffect(() => {
-    setImgSrcIndex(0);
     setImgLoading(true);
     setImgError(false);
     setDimensions(null);
@@ -139,18 +144,27 @@ export const PhotoViewer: React.FC<PhotoViewerProps> = ({
     resetZoom();
   }, [photo?.id, resetZoom]);
 
-  // Preload adjacent images without loading the entire gallery at once
+  // When an authenticated blob URL arrives asynchronously, clear any stale error state
   useEffect(() => {
-    if (!photo) return;
+    if (imageSrcOverride) {
+      setImgError(false);
+      setImgLoading(true);
+    }
+  }, [imageSrcOverride]);
+
+  // Preload adjacent public images only when authorized (skip unauthenticated preload in admin mode)
+  useEffect(() => {
+    if (!photo || showStatusBadge || requireAuthPreview) return;
     const targets = [prevPhoto, nextPhoto].filter(
-      (p): p is GuestPhotoRecord => Boolean(p && p.id !== photo.id)
+      (p): p is GuestPhotoRecord => Boolean(p && p.id !== photo.id && p.status === 'visible')
     );
     targets.forEach((item) => {
+      const url = getPublicViewUrl(item.id);
+      if (!url) return;
       const preload = new Image();
-      preload.referrerPolicy = 'no-referrer';
-      preload.src = getDriveFullResUrl(item.drive_file_id, 1800);
+      preload.src = url;
     });
-  }, [photo, prevPhoto, nextPhoto]);
+  }, [photo, prevPhoto, nextPhoto, showStatusBadge]);
 
   // Lock background scroll while open
   useEffect(() => {
@@ -201,13 +215,8 @@ export const PhotoViewer: React.FC<PhotoViewerProps> = ({
   };
 
   const handleImageError = () => {
-    if (imgSrcIndex === 0) {
-      setImgSrcIndex(1);
-      setImgLoading(true);
-    } else {
-      setImgLoading(false);
-      setImgError(true);
-    }
+    setImgLoading(false);
+    setImgError(true);
   };
 
   const handleShare = async () => {
@@ -360,11 +369,16 @@ export const PhotoViewer: React.FC<PhotoViewerProps> = ({
 
   if (typeof document === 'undefined') return null;
 
-  const imageUrl = photo
-    ? imgSrcIndex === 0
-      ? getDriveFullResUrl(photo.drive_file_id, 1800)
-      : getDriveThumbnailUrl(photo.drive_file_id, 1600)
-    : '';
+  // Never fall back to the unauthenticated public GET URL when requireAuthPreview is true
+  const imageUrl = requireAuthPreview
+    ? imageSrcOverride || ''
+    : imageSrcOverride || (photo ? getPublicViewUrl(photo.id) : '');
+
+  const showErrorState = Boolean(externalImageError) || imgError;
+  const waitingForAuthBlob = Boolean(
+    requireAuthPreview && !imageSrcOverride && !externalImageError
+  );
+  const canSharePublicly = Boolean(photo && photo.status === 'visible');
 
   return createPortal(
     <AnimatePresence>
@@ -448,41 +462,45 @@ export const PhotoViewer: React.FC<PhotoViewerProps> = ({
                 </button>
               )}
 
-              <button
-                type="button"
-                disabled={downloading}
-                onClick={() => void handleDownload()}
-                aria-label="Download original photo"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#D8B46A] bg-gradient-to-r from-[#581C2C] to-[#742238] px-3 text-xs font-semibold text-[#FFF6E7] shadow-sm transition hover:brightness-110 disabled:opacity-65 sm:px-3.5"
-              >
-                {downloading ? (
-                  <Loader2 size={14} className="animate-spin text-[#E8C982]" />
-                ) : (
-                  <Download size={14} className="text-[#E8C982]" />
-                )}
-                <span className="hidden sm:inline">
-                  {downloading ? 'Downloading...' : 'Download'}
-                </span>
-              </button>
+              {showDownloadButton && (
+                <button
+                  type="button"
+                  disabled={downloading}
+                  onClick={() => void handleDownload()}
+                  aria-label="Download original photo"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#D8B46A] bg-gradient-to-r from-[#581C2C] to-[#742238] px-3 text-xs font-semibold text-[#FFF6E7] shadow-sm transition hover:brightness-110 disabled:opacity-65 sm:px-3.5"
+                >
+                  {downloading ? (
+                    <Loader2 size={14} className="animate-spin text-[#E8C982]" />
+                  ) : (
+                    <Download size={14} className="text-[#E8C982]" />
+                  )}
+                  <span className="hidden sm:inline">
+                    {downloading ? 'Downloading...' : 'Download'}
+                  </span>
+                </button>
+              )}
 
-              <button
-                type="button"
-                onClick={() => void handleShare()}
-                aria-label="Share photo link"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#D8B46A]/45 bg-[#2B0F1C]/85 px-2.5 text-xs font-semibold text-[#F5E6CC] transition hover:border-[#D8B46A] hover:text-[#FFF6E7] sm:px-3.5"
-              >
-                {shareState === 'copied' ? (
-                  <>
-                    <Check size={14} className="text-[#6FD3BE]" />
-                    <span className="hidden sm:inline">Link Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Share2 size={14} className="text-[#E8C982]" />
-                    <span className="hidden sm:inline">Share</span>
-                  </>
-                )}
-              </button>
+              {canSharePublicly && (
+                <button
+                  type="button"
+                  onClick={() => void handleShare()}
+                  aria-label="Share photo link"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#D8B46A]/45 bg-[#2B0F1C]/85 px-2.5 text-xs font-semibold text-[#F5E6CC] transition hover:border-[#D8B46A] hover:text-[#FFF6E7] sm:px-3.5"
+                >
+                  {shareState === 'copied' ? (
+                    <>
+                      <Check size={14} className="text-[#6FD3BE]" />
+                      <span className="hidden sm:inline">Link Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 size={14} className="text-[#E8C982]" />
+                      <span className="hidden sm:inline">Share</span>
+                    </>
+                  )}
+                </button>
+              )}
 
               <button
                 type="button"
@@ -544,7 +562,7 @@ export const PhotoViewer: React.FC<PhotoViewerProps> = ({
             )}
 
             {/* Loading Indicator */}
-            {imgLoading && !imgError && (
+            {(waitingForAuthBlob || imgLoading) && !showErrorState && (
               <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
                 <div className="flex flex-col items-center gap-2 rounded-2xl border border-[#D8B46A]/30 bg-[#1B0911]/80 px-5 py-3.5 backdrop-blur-md">
                   <Loader2 size={26} className="animate-spin text-[#E8C982]" />
@@ -556,25 +574,24 @@ export const PhotoViewer: React.FC<PhotoViewerProps> = ({
             )}
 
             {/* Graceful Error State */}
-            {imgError ? (
+            {showErrorState ? (
               <div className="mx-4 flex max-w-sm flex-col items-center gap-2 rounded-2xl border border-[#A82D2D]/45 bg-[#1B0911]/90 px-6 py-8 text-center">
                 <ImageOff size={32} className="text-[#E8C982]/80" />
                 <p className="font-display text-lg font-semibold text-[#FFF6E7]">
                   Unable to load this image
                 </p>
                 <p className="text-xs text-[#E6CEB3]/80">
-                  The file may have been removed or its Google Drive sharing
-                  permission may have changed.
+                  {externalImageError ||
+                    'This image could not be previewed in your browser. It may be an unsupported format (such as HEIC or TIFF) or temporarily unavailable.'}
                 </p>
               </div>
-            ) : (
+            ) : imageUrl ? (
               <AnimatePresence mode="wait">
                 <motion.img
-                  key={`${photo.id}-${imgSrcIndex}`}
+                  key={`${photo.id}-${imageUrl}`}
                   src={imageUrl}
                   alt={`Wedding photo shared by ${photo.sharer_name}`}
                   draggable={false}
-                  referrerPolicy="no-referrer"
                   onLoad={handleImageLoad}
                   onError={handleImageError}
                   initial={{ opacity: 0, scale: 0.985 }}
@@ -587,7 +604,7 @@ export const PhotoViewer: React.FC<PhotoViewerProps> = ({
                   }}
                 />
               </AnimatePresence>
-            )}
+            ) : null}
           </div>
 
           {/* Bottom Information Bar + Optional Admin Controls */}

@@ -38,7 +38,7 @@ export const StorySection: React.FC = () => {
             Our Story
           </h3>
           <p className="mx-auto mt-2 max-w-xl font-display text-lg italic text-[#E6CEB3]">
-            Uniting Jagannath Prasad and Buguda in timeless Odia grace
+            Uniting Jagannath Prasad and Jugudi in timeless Odia grace
           </p>
         </div>
         <PattachitraBorderBand variant="gold-on-maroon" />
@@ -105,7 +105,7 @@ export const StorySection: React.FC = () => {
             </div>
             <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#A82D2D]">
               <MapPin size={13} className="text-[#C5A059]" />
-              Buguda, Ganjam, Odisha
+              Jugudi, Ganjam, Odisha
             </p>
             <div className="mt-4 rounded-2xl border border-[#C5A059]/45 bg-[#FFF9EF] p-4">
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#96683D]">
@@ -126,7 +126,7 @@ export const StorySection: React.FC = () => {
         <LuxuryStationeryFrame className="overflow-hidden p-2 sm:p-3">
           <img
             src="/images/odisha-journey-map.jpg"
-            alt="Sacred Journey Across Ganjam, Odisha — From Jagannath Prasad to Buguda"
+            alt="Sacred Journey Across Ganjam, Odisha — From Jagannath Prasad to Jugudi"
             className="block h-auto w-full rounded-[22px] object-contain"
           />
         </LuxuryStationeryFrame>

@@ -8,7 +8,7 @@ import type {
 } from '../types/photos';
 
 const PUBLIC_PHOTO_COLUMNS =
-  'id, drive_file_id, sharer_name, status, created_at, category_id, is_featured';
+  'id, drive_file_id, sharer_name, status, created_at, category_id, is_featured, source_type, original_filename, mime_type, file_size';
 const CATEGORY_COLUMNS = 'id, name, slug, sort_order, is_active, created_at';
 
 // ============================================================================

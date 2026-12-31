@@ -21,7 +21,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
       nickname: 'Papa',
       lineageLabel: 'Only daughter of',
       parents: ['Shri Dayanidhi', 'Smt. Damayanti Sahu'],
-      residence: 'Buguda, Odisha.',
+      residence: 'Jugudi, Odisha.',
     },
   },
   primaryDate: {

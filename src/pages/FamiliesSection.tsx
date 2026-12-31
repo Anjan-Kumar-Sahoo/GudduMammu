@@ -109,7 +109,7 @@ export const FamiliesSection: React.FC = () => {
                 {bride.parents.join(' & ')}
               </p>
               <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E8C982]">
-                Buguda, Ganjam
+                Jugudi, Ganjam
               </p>
             </div>
             <div className="p-6">
@@ -118,7 +118,7 @@ export const FamiliesSection: React.FC = () => {
                 Bride&apos;s Family · କନ୍ୟା ପକ୍ଷ
               </span>
               <h4 className="mt-3 font-display text-2xl font-bold text-[#581C2C]">
-                The Family in Buguda
+                The Family in Jugudi
               </h4>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-[#C5A059]/45 bg-[#FFF9EF] p-3.5">
@@ -153,7 +153,7 @@ export const FamiliesSection: React.FC = () => {
           className="bg-gradient-to-b from-[#4E162B] via-[#3A1222] to-[#240A15] px-6 py-9 text-center text-[#FFF6E7] sm:px-10"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E8C982]">
-            Jagannath Prasad · Buguda
+            Jagannath Prasad · Jugudi
           </p>
           <h4 className="mt-2 font-display text-3xl font-bold text-[#E8C982] sm:text-4xl">
             Two Families, One Beautiful Beginning

@@ -8,7 +8,7 @@ import {
 import { isSupabaseConfigured } from '../../lib/supabase';
 import { useGalleryRealtime } from '../../hooks/useGalleryRealtime';
 import {
-  getDriveThumbnailUrl,
+  getPublicThumbnailUrl,
   type GuestPhotoRecord,
   type PhotoCategoryRecord,
 } from '../../types/photos';
@@ -81,10 +81,9 @@ export const PhotoOfTheDayCard: React.FC = () => {
                 className="group relative block h-full w-full overflow-hidden focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#E8C982]"
               >
                 <img
-                  src={getDriveThumbnailUrl(photo.drive_file_id, 1000)}
+                  src={getPublicThumbnailUrl(photo.id)}
                   alt={`Featured wedding moment shared by ${photo.sharer_name}`}
                   loading="lazy"
-                  referrerPolicy="no-referrer"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
               </button>

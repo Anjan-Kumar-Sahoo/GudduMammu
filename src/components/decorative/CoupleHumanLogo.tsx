@@ -128,7 +128,7 @@ export const CoupleHumanLogo: React.FC<CoupleAvatarProps> = ({
 
 /**
  * Geographically proportioned Odisha state outline SVG highlighting
- * Jagannath Prasad & Buguda in Ganjam district (southern-central Odisha).
+ * Jagannath Prasad & Jugudi in Ganjam district (southern-central Odisha).
  */
 export const OdishaHeritageMap: React.FC = () => {
   return (
@@ -138,7 +138,7 @@ export const OdishaHeritageMap: React.FC = () => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Odisha map highlighting Jagannath Prasad and Buguda in Ganjam district"
+      aria-label="Odisha map highlighting Jagannath Prasad and Jugudi in Ganjam district"
     >
       {/* Subtle compass mandala ring */}
       <circle
@@ -279,7 +279,7 @@ export const OdishaHeritageMap: React.FC = () => {
         Jagannath Prasad
       </text>
 
-      {/* Buguda Pin */}
+      {/* Jugudi Pin */}
       <circle
         cx="224"
         cy="218"
@@ -299,7 +299,7 @@ export const OdishaHeritageMap: React.FC = () => {
         fontSize="10"
         fontWeight="600"
       >
-        Buguda
+        Jugudi
       </text>
 
       {/* Ganjam caption */}

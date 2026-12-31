@@ -38,8 +38,11 @@ import {
 import { useGalleryRealtime } from '../hooks/useGalleryRealtime';
 import { formatIstTimestamp } from '../config/galleryCategories';
 import {
-  getDriveDownloadUrl,
-  getDriveThumbnailUrl,
+  downloadOriginalPhoto,
+  fetchAdminPhotoBlobUrl,
+} from '../lib/downloadOriginal';
+import {
+  formatFileSize,
   type GuestPhotoRecord,
   type PhotoCategoryRecord,
   type PhotoStatus,
@@ -49,6 +52,7 @@ import { PattachitraBorderBand } from '../components/decorative/PattachitraPatte
 import { PhotoViewer } from '../components/gallery/PhotoViewer';
 import { CategoryManager } from '../components/admin/CategoryManager';
 import { GoogleDriveSettingsCard } from '../components/admin/GoogleDriveSettingsCard';
+import { AdminAuthImage } from '../components/admin/AdminAuthImage';
 
 type AdminViewTab = 'photos' | 'categories';
 type FilterTab = 'pending' | 'visible' | 'hidden' | 'all';
@@ -114,9 +118,11 @@ export const AdminPage: React.FC = () => {
     null
   );
 
-  // Full-screen viewer state
+  // Full-screen viewer state (uses authenticated blob URL, revoked on close/switch)
   const [previewQueue, setPreviewQueue] = useState<string[]>([]);
   const [previewId, setPreviewId] = useState<string | null>(null);
+  const [previewBlobUrl, setPreviewBlobUrl] = useState<string | null>(null);
+  const [previewBlobError, setPreviewBlobError] = useState<string | null>(null);
   const [confirmDeleteViewer, setConfirmDeleteViewer] = useState(false);
   const [viewerNotice, setViewerNotice] = useState<string | null>(null);
 
@@ -480,6 +486,46 @@ export const AdminPage: React.FC = () => {
   const previewPhoto = previewId
     ? (photos.find((p) => p.id === previewId) ?? null)
     : null;
+
+  // Fetch authenticated full-res preview blob when viewer opens or switches photo
+  useEffect(() => {
+    if (!previewPhoto || !isAuthorizedAdmin) {
+      setPreviewBlobUrl(null);
+      setPreviewBlobError(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    let createdUrl: string | null = null;
+    setPreviewBlobUrl(null);
+    setPreviewBlobError(null);
+
+    fetchAdminPhotoBlobUrl(previewPhoto.id, 'view', controller.signal)
+      .then((url) => {
+        if (controller.signal.aborted) {
+          URL.revokeObjectURL(url);
+          return;
+        }
+        createdUrl = url;
+        setPreviewBlobUrl(url);
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          setPreviewBlobError(
+            err instanceof Error
+              ? err.message
+              : 'Could not load authenticated preview from the server.'
+          );
+        }
+      });
+
+    return () => {
+      controller.abort();
+      if (createdUrl) {
+        URL.revokeObjectURL(createdUrl);
+      }
+    };
+  }, [previewPhoto?.id, isAuthorizedAdmin]);
   const prevPreviewPhoto =
     previewQueue.length > 1 && previewIndex !== -1
       ? (photos.find(
@@ -1060,11 +1106,10 @@ export const AdminPage: React.FC = () => {
                               aria-label={`Preview photo submitted by ${photo.sharer_name}`}
                               className="group relative block aspect-[4/3] w-full overflow-hidden bg-[#2B0F1C]/10 text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#C5A059]"
                             >
-                              <img
-                                src={getDriveThumbnailUrl(photo.drive_file_id, 600)}
+                              <AdminAuthImage
+                                photoId={photo.id}
+                                mode="thumbnail"
                                 alt={`Submitted by ${photo.sharer_name}`}
-                                loading="lazy"
-                                referrerPolicy="no-referrer"
                                 className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                               />
                               <span
@@ -1117,6 +1162,33 @@ export const AdminPage: React.FC = () => {
                                 )}
                               </span>
                             </div>
+
+                            {/* Source indicator + optional file metadata */}
+                            <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                              {photo.source_type && (
+                                <span
+                                  className={`rounded-full border px-2 py-0.5 font-semibold ${
+                                    photo.source_type === 'direct_upload'
+                                      ? 'border-[#174C43]/35 bg-[#EFF7F5] text-[#174C43]'
+                                      : 'border-[#C5A059]/45 bg-[#FFF9EF] text-[#96683D]'
+                                  }`}
+                                >
+                                  {photo.source_type === 'direct_upload'
+                                    ? 'Direct Upload'
+                                    : 'Google Drive Link'}
+                                </span>
+                              )}
+                              {photo.file_size ? (
+                                <span className="text-[#6A4C43]">
+                                  {formatFileSize(photo.file_size)}
+                                </span>
+                              ) : null}
+                            </div>
+                            {photo.original_filename && (
+                              <p className="truncate text-[10px] text-[#6A4C43]/85">
+                                {photo.original_filename}
+                              </p>
+                            )}
 
                             {/* Category Reassign */}
                             <select
@@ -1200,16 +1272,25 @@ export const AdminPage: React.FC = () => {
                                 </button>
                               )}
 
-                              <a
-                                href={getDriveDownloadUrl(photo.drive_file_id)}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => {
+                                  void downloadOriginalPhoto(photo).catch(
+                                    (err) =>
+                                      setActionError(
+                                        err instanceof Error
+                                          ? err.message
+                                          : 'Download failed.'
+                                      )
+                                  );
+                                }}
                                 aria-label="Download original"
                                 title="Download Original"
-                                className="inline-flex items-center justify-center rounded-lg border border-[#C5A059]/45 px-2 py-1.5 text-[#581C2C] hover:bg-[#F5E4CA]/50"
+                                className="inline-flex items-center justify-center rounded-lg border border-[#C5A059]/45 px-2 py-1.5 text-[#581C2C] hover:bg-[#F5E4CA]/50 disabled:opacity-60"
                               >
                                 <Download size={12} />
-                              </a>
+                              </button>
 
                               {confirmDeleteCardId === photo.id ? (
                                 <div className="flex w-full items-center gap-1.5 pt-1">
@@ -1263,6 +1344,10 @@ export const AdminPage: React.FC = () => {
         nextPhoto={nextPreviewPhoto}
         isFeatured={Boolean(previewPhoto?.is_featured)}
         showStatusBadge
+        showDownloadButton
+        requireAuthPreview
+        imageSrcOverride={previewBlobUrl}
+        externalImageError={previewBlobError}
         titleLabel="Photo Moderation"
         categoryLabel={
           previewPhoto ? getCategoryName(previewPhoto.category_id) : null

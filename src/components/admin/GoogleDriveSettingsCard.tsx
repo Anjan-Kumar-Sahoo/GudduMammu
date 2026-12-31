@@ -541,8 +541,11 @@ export const GoogleDriveSettingsCard: React.FC = () => {
       {confirmDisconnect && (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#A82D2D]/45 bg-[#FFF5F3] px-4 py-3 text-xs text-[#A82D2D]">
           <p className="max-w-xl">
-            Disconnecting Google Drive will stop automatic photo collection.
-            Photographs already saved in your Drive will remain untouched.
+            Disconnecting Google Drive or switching to a different account will
+            stop automatic photo collection and may make previously stored
+            private photographs unavailable until the original account is
+            reconnected. Photographs already saved in your Drive remain
+            untouched.
           </p>
           <div className="flex items-center gap-2">
             <button

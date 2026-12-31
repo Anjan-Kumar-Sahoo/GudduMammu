@@ -163,7 +163,7 @@ export const FamilyTreeSection: React.FC = () => {
               Bride&apos;s Family Tree
             </span>
             <h4 className="mt-2 font-display text-2xl font-bold text-[#581C2C]">
-              Buguda, Ganjam
+              Jugudi, Ganjam
             </h4>
           </div>
 
@@ -192,7 +192,7 @@ export const FamilyTreeSection: React.FC = () => {
                   </p>
                   <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#6A4C43]">
                     <MapPin size={10} className="text-[#C5A059]" />
-                    Buguda
+                    Jugudi
                   </p>
                 </div>
               </div>

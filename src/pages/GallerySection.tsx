@@ -19,7 +19,7 @@ import { isSupabaseConfigured } from '../lib/supabase';
 import { useGalleryRealtime } from '../hooks/useGalleryRealtime';
 import { formatIstTimestamp } from '../config/galleryCategories';
 import {
-  getDriveThumbnailUrl,
+  getPublicThumbnailUrl,
   type GuestPhotoRecord,
   type PhotoCategoryRecord,
   type PublicCategoryCounts,
@@ -31,7 +31,7 @@ import {
   PattachitraBorderBand,
 } from '../components/decorative/PattachitraPatterns';
 import { PhotoViewer } from '../components/gallery/PhotoViewer';
-import { GuestPhotoForm } from '../components/gallery/GuestPhotoForm';
+import { GuestSubmissionSection } from '../components/gallery/GuestSubmissionSection';
 import { triggerSubtleHaptic } from '../utilities/haptics';
 
 const PAGE_SIZE = 24;
@@ -514,10 +514,9 @@ export const GallerySection: React.FC = () => {
                       className="block w-full text-left"
                     >
                       <img
-                        src={getDriveThumbnailUrl(photo.drive_file_id, 800)}
+                        src={getPublicThumbnailUrl(photo.id)}
                         alt={`Wedding photo shared by ${photo.sharer_name}`}
                         loading="lazy"
-                        referrerPolicy="no-referrer"
                         className="block h-auto w-full transition duration-500 group-hover:scale-[1.03]"
                       />
 
@@ -590,8 +589,8 @@ export const GallerySection: React.FC = () => {
 
       <KalingaTempleCrest className="my-10" />
 
-      {/* 4. Share Your Photos Form (Dynamic Active Categories) */}
-      <GuestPhotoForm
+      {/* 4. Share Your Photos Section (Direct Upload + Google Drive Link) */}
+      <GuestSubmissionSection
         categories={categories}
         onPlaySuccessChime={() => playChime('celebration')}
       />
